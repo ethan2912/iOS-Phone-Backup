@@ -1,0 +1,21 @@
+[package]
+name = "ibackup-gui"
+description = "Offline iPhone backup and photo export over USB (desktop app)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[[bin]]
+name = "ibackup-gui"
+path = "src/main.rs"
+
+[dependencies]
+ibackup-core = { path = "../core" }
+tokio.workspace = true
+anyhow.workspace = true
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+rfd = "0.18"
