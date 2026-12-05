@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = ["crates/core"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/ethan2912/iOS-Phone-Backup"
+keywords = ["iphone", "ios", "backup", "photos", "usb"]
+categories = ["command-line-utilities", "filesystem"]
+
+[workspace.dependencies]
+# idevice breaks its API on every 0.1.x release, so it is pinned exactly.
+idevice = { version = "=0.1.68", features = ["usbmuxd", "afc", "mobilebackup2", "notification_proxy"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "io-util"] }
+anyhow = "1"
+plist = "1"
+
+[profile.release]
+lto = true
+strip = true
