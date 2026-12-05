@@ -1,0 +1,52 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Please do not paste personal data**: no photos, UDIDs, serial numbers,
+        phone names, or contents of backups or `manifest.tsv`.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Error message or output
+      description: Copy the error text. Replace any UDID or device name with `<redacted>`.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: ibackup version
+      placeholder: "0.1.0 (from `ibackup --version`)"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: Windows 11 24H2
+    validations:
+      required: true
+  - type: input
+    id: iphone
+    attributes:
+      label: iPhone model and iOS version
+      placeholder: iPhone 15, iOS 26.1
+    validations:
+      required: true
+  - type: dropdown
+    id: frontend
+    attributes:
+      label: Which part?
+      options:
+        - Desktop app
+        - Command line
+    validations:
+      required: true
