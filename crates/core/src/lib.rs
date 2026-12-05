@@ -7,6 +7,7 @@
 //! app on Windows, or `usbmuxd` on Linux) via the open-source `idevice` crate. Nothing is
 //! sent over the network.
 
+pub mod categories;
 pub mod device;
 pub mod photos;
 
