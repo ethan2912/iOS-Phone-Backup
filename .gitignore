@@ -1,0 +1,33 @@
+# Build output
+/target
+
+# Partial downloads written by ibackup
+*.part
+
+# Never commit personal data: exports, backups, pairing records, secrets
+manifest.tsv
+categories.csv
+Manifest.db
+Manifest.plist
+Status.plist
+*.mobiledevicepairing
+*.HEIC
+*.heic
+*.MOV
+*.mov
+*.MP4
+*.mp4
+*.AAE
+*.aae
+*.DNG
+*.dng
+.env
+.env.*
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
