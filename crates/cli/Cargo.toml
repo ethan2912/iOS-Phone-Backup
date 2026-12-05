@@ -1,0 +1,17 @@
+[package]
+name = "ibackup"
+description = "Offline iPhone backup and photo export over USB (command line)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+ibackup-core = { path = "../core" }
+tokio.workspace = true
+anyhow.workspace = true
+clap = { version = "4", features = ["derive"] }
+rpassword = "7"
