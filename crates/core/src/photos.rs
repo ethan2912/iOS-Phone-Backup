@@ -300,7 +300,11 @@ async fn copy_one(afc: &mut AfcClient, e: &Entry, target: &Path) -> Result<Strin
     let on_disk = sha256_file(&part).await?;
     anyhow::ensure!(on_disk == hash, "file on disk does not match what was received");
     tokio::fs::rename(&part, target).await?;
-    let _ = filetime::set_file_mtime(target, filetime::FileTime::from_unix_time(e.modified, 0));
+    // Keep the phone's timestamp so photo viewers sort files by when they were taken.
+    if let Ok(f) = std::fs::File::options().write(true).open(target) {
+        let when = std::time::UNIX_EPOCH + std::time::Duration::from_secs(e.modified.max(0) as u64);
+        let _ = f.set_modified(when);
+    }
     Ok(hash)
 }
 
